@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<!-- 
+    MODERN SPLIT-SCREEN LOGIN DESIGN
+    Left side: Branding/Illustration area (image placeholder)
+    Right side: Login form with modern styling
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LoginController">
+   <!-- Left Panel: Branding and Illustration Area -->
+   <left>
+      <VBox alignment="CENTER" spacing="30.0" style="-fx-background-color: #ffffff; -fx-background-radius: 0 0 0 0;">
+         <padding>
+            <Insets bottom="60.0" left="60.0" right="60.0" top="60.0" />
+         </padding>
+         <children>
+            <!-- Logo/Branding Area - Replace with actual logo image -->
+            <!-- IMAGE PLACEHOLDER: Add company/hotel logo here (recommended: 200x80px PNG with transparency) -->
+            <Label style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-alignment: center;" text="Hotel Booking System" wrapText="true" />
+            
+            <!-- Illustration Area - Hotel image -->
+            <ImageView fx:id="loginImageView" fitHeight="400.0" fitWidth="500.0" pickOnBounds="true" preserveRatio="true" style="-fx-background-radius: 10px;">
+               <image>
+                  <Image url="@/resources/images/hero_background.jpg" />
+               </image>
+               <VBox.margin>
+                  <Insets top="40.0" />
+               </VBox.margin>
+            </ImageView>
+            
+            <!-- Footer Text -->
+            <Label alignment="CENTER" style="-fx-font-size: 11px; -fx-text-fill: #bdc3c7; -fx-alignment: center;" text="© 2024 Hotel Booking System" />
+         </children>
+      </VBox>
+   </left>
+   
+   <!-- Right Panel: Login Form -->
+   <center>
+      <VBox alignment="CENTER" spacing="25.0" style="-fx-background-color: #34495e;">
+         <padding>
+            <Insets bottom="60.0" left="60.0" right="60.0" top="60.0" />
+         </padding>
+         <children>
+            <!-- Welcome Title -->
+            <VBox alignment="CENTER" spacing="10.0">
+               <Label style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #ecf0f1;" text="Welcome Back" />
+               <Label style="-fx-font-size: 16px; -fx-text-fill: #bdc3c7;" text="Please login to continue" />
+            </VBox>
+            
+            <!-- Login Form -->
+            <VBox spacing="20.0" style="-fx-background-color: rgba(255,255,255,0.1); -fx-background-radius: 15px;">
+               <padding>
+                  <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+               </padding>
+               <children>
+                  <!-- Username Field -->
+                  <VBox spacing="8.0">
+                     <Label style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;" text="Username" />
+                     <TextField fx:id="usernameField" prefHeight="45.0" prefWidth="350.0" promptText="Enter your username" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 8px; -fx-font-size: 14px; -fx-padding: 12px;" />
+                  </VBox>
+                  
+                  <!-- Password Field -->
+                  <VBox spacing="8.0">
+                     <Label style="-fx-font-size: 14px; -fx-text-fill: #ecf0f1;" text="Password" />
+                     <PasswordField fx:id="passwordField" prefHeight="45.0" prefWidth="350.0" promptText="Enter your password" style="-fx-background-color: rgba(255,255,255,0.9); -fx-background-radius: 8px; -fx-font-size: 14px; -fx-padding: 12px;" />
+                  </VBox>
+                  
+                  <!-- Forgot Password Link -->
+                  <HBox alignment="CENTER_RIGHT">
+                     <Button onAction="#handleForgotPassword" style="-fx-background-color: transparent; -fx-text-fill: #3498db; -fx-font-size: 13px; -fx-cursor: hand; -fx-padding: 0;" text="Forgot Password?" />
+                  </HBox>
+                  
+                  <!-- Login Button -->
+                  <Button fx:id="loginButton" onAction="#handleLogin" prefHeight="50.0" prefWidth="350.0" style="-fx-background-color: #3498db; -fx-background-radius: 8px; -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;" text="Login" />
+                  
+                  <!-- Register Link -->
+                  <HBox alignment="CENTER" spacing="5.0">
+                     <Label style="-fx-font-size: 14px; -fx-text-fill: #bdc3c7;" text="Don't have an account?" />
+                     <Button onAction="#handleRegister" style="-fx-background-color: transparent; -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3498db; -fx-cursor: hand; -fx-padding: 0;" text="Register Now" />
+                  </HBox>
+               </children>
+            </VBox>
+            
+            <!-- Terms and Services -->
+            <Button onAction="#handleTerms" style="-fx-background-color: transparent; -fx-font-size: 12px; -fx-text-fill: #95a5a6; -fx-cursor: hand; -fx-padding: 0;" text="Terms and Services" />
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
